@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five Console Methods I Wish I Had Learned Sooner</title>
+<style>
+  body { max-width: 720px; margin: 40px auto; padding: 0 20px; font: 20px/1.6 Georgia, "Times New Roman", serif; color: #242424; }
+  #meta { font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; background: #fff8e1; border: 1px solid #f0c36d; border-radius: 8px; padding: 16px 20px; margin-bottom: 32px; }
+  #meta .note { margin: 0 0 12px; font-weight: 600; }
+  #meta dt { font-weight: 600; margin-top: 10px; }
+  #meta dd { margin: 2px 0 0; }
+  #meta ul { margin: 4px 0; padding-left: 20px; }
+  .divider { border: 0; border-top: 2px dashed #bbb; margin: 32px 0; }
+  #post h1 { font-size: 42px; line-height: 1.2; margin-bottom: 8px; }
+  #post pre { background: #f2f2f2; padding: 16px; overflow-x: auto; font-size: 15px; }
+  #post code { font-family: Menlo, Monaco, Consolas, monospace; font-size: 0.85em; background: #f2f2f2; padding: 2px 4px; }
+  #post pre code { padding: 0; background: none; }
+  #post blockquote { border-left: 3px solid #242424; margin-left: 0; padding-left: 20px; font-style: italic; }
+  #post img { max-width: 100%; }
+</style>
+</head>
+<body>
+
+<section id="meta">
+  <p class="note">Not part of the article: use these in your post settings. Copy only the article below the dashed line, from the title to the end.</p>
+  <dl>
+    <dt>Display title</dt>
+    <dd data-field="title">Five Console Methods I Wish I Had Learned Sooner</dd>
+    <dt>Subtitle (often dropped on paste: add it in your post settings when you publish)</dt>
+    <dd data-field="subtitle">console.log() is fine. These five make debugging JavaScript a lot less painful.</dd>
+    <dt>SEO title (max 60 characters)</dt>
+    <dd data-field="seo-title">5 JavaScript Console Methods Beyond console.log()</dd>
+    <dt>SEO description (140–156 characters)</dt>
+    <dd data-field="seo-description">Go beyond console.log() with console.table, console.group, console.time, console.trace and console.assert, with copy-paste examples for everyday debugging.</dd>
+    <dt>Topics (up to 5)</dt>
+    <dd data-field="topics">
+      <ul>
+        <li>JavaScript</li>
+        <li>Web Development</li>
+        <li>Debugging</li>
+        <li>Programming</li>
+        <li>Software Development</li>
+      </ul>
+    </dd>
+    <dt>Cover image (free stock photos)</dt>
+    <dd data-field="cover">
+      <ul data-field="cover-phrases">
+        <li><span data-field="phrase">developer debugging code</span>: <a data-site="unsplash" href="https://unsplash.com/s/photos/developer%20debugging%20code">Unsplash</a> · <a data-site="pexels" href="https://www.pexels.com/search/developer%20debugging%20code/">Pexels</a> · <a data-site="pixabay" href="https://pixabay.com/images/search/developer%20debugging%20code/">Pixabay</a></li>
+        <li><span data-field="phrase">laptop code editor dark</span>: <a data-site="unsplash" href="https://unsplash.com/s/photos/laptop%20code%20editor%20dark">Unsplash</a> · <a data-site="pexels" href="https://www.pexels.com/search/laptop%20code%20editor%20dark/">Pexels</a> · <a data-site="pixabay" href="https://pixabay.com/images/search/laptop%20code%20editor%20dark/">Pixabay</a></li>
+      </ul>
+      <p data-field="cover-alt">Alt text: A developer's laptop showing a code editor with a dark theme</p>
+      <p data-field="cover-credit">Credit the photographer in the image caption (type it in after pasting), e.g. "Photo by NAME on Unsplash".</p>
+    </dd>
+    <dt>Draft notes</dt>
+    <dd data-field="notes">240 words · 1 [TODO] markers to resolve before publishing · Image captions to add after pasting: (1) "Beyond simple logs"</dd>
+  </dl>
+</section>
+
+<hr class="divider">
+
+<article id="post">
+<h1>Five Console Methods I Wish I Had Learned Sooner</h1>
+<figure><img src="https://example.com/images/console-styled-logs.png" alt="Browser console showing styled log output"></figure>
+<p>Let's be honest. We all sprinkle <code>console.log()</code> everywhere when something breaks. I do it too. But the Console API has a lot more to offer, and a few of its methods can save you real time.</p>
+<h2>1. console.table()</h2>
+<p>When you log an array of objects, <strong>console.table()</strong> prints it as a sortable table instead of a nested mess.</p>
+<pre><code>const users = [
+  { name: "Asha", role: "admin" },
+  { name: "Ravi", role: "editor" },
+];
+console.table(users, ["name"]);</code></pre>
+<h2>2. console.group()</h2>
+<p>Groups related logs under a collapsible label. Handy when one action triggers many logs.</p>
+<ol>
+<li>Call <code>console.group("Checkout")</code> before the logs.</li>
+<li>Log as usual.</li>
+<li>Close the group with <code>console.groupEnd()</code>.</li>
+</ol>
+<h3>A quick tip</h3>
+<p>Use <code>console.groupCollapsed()</code> if you want the group closed by default.</p>
+<h2>3. console.time() and console.timeEnd()</h2>
+<p>A poor man's profiler. Start a timer with a label, stop it with the same label, and the console prints the elapsed time.</p>
+<blockquote>Measure first, then optimize. <em>Guessing</em> is how we end up optimizing the wrong thing.</blockquote>
+<h2>4. console.trace()</h2>
+<p>Prints the call stack at that point, without opening the debugger.</p>
+<h2>5. console.assert()</h2>
+<p>Logs an error only when a condition is false:</p>
+<ul>
+<li>No <code>if</code> statement needed.</li>
+<li>Nothing is printed when the assertion passes.</li>
+</ul>
+<hr>
+<p>That's it for today. Read the full reference on <a href="https://developer.mozilla.org/en-US/docs/Web/API/console">MDN</a>, and tell me in the comments which one you use the most. [TODO: add a link to your previous post on debugging]</p>
+</article>
+
+</body>
+</html>

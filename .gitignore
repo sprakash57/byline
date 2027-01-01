@@ -1,0 +1,6 @@
+.DS_Store
+articles/
+.byline/
+notes/
+__pycache__/
+*.pyc

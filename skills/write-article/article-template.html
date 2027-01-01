@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<style>
+  body { max-width: 720px; margin: 40px auto; padding: 0 20px; font: 20px/1.6 Georgia, "Times New Roman", serif; color: #242424; }
+  #meta { font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; background: #fff8e1; border: 1px solid #f0c36d; border-radius: 8px; padding: 16px 20px; margin-bottom: 32px; }
+  #meta .note { margin: 0 0 12px; font-weight: 600; }
+  #meta dt { font-weight: 600; margin-top: 10px; }
+  #meta dd { margin: 2px 0 0; }
+  #meta ul { margin: 4px 0; padding-left: 20px; }
+  .divider { border: 0; border-top: 2px dashed #bbb; margin: 32px 0; }
+  #post h1 { font-size: 42px; line-height: 1.2; margin-bottom: 8px; }
+  #post pre { background: #f2f2f2; padding: 16px; overflow-x: auto; font-size: 15px; }
+  #post code { font-family: Menlo, Monaco, Consolas, monospace; font-size: 0.85em; background: #f2f2f2; padding: 2px 4px; }
+  #post pre code { padding: 0; background: none; }
+  #post blockquote { border-left: 3px solid #242424; margin-left: 0; padding-left: 20px; font-style: italic; }
+  #post img { max-width: 100%; }
+</style>
+</head>
+<body>
+
+<section id="meta">
+  <p class="note">Not part of the article: use these in your post settings. Copy only the article below the dashed line, from the title to the end.</p>
+  <dl>
+    <dt>Display title</dt>
+    <dd data-field="title">{{TITLE}}</dd>
+    <dt>Subtitle (often dropped on paste: add it in your post settings when you publish)</dt>
+    <dd data-field="subtitle">{{SUBTITLE}}</dd>
+    <dt>SEO title (max 60 characters)</dt>
+    <dd data-field="seo-title">{{SEO_TITLE}}</dd>
+    <dt>SEO description (140–156 characters)</dt>
+    <dd data-field="seo-description">{{SEO_DESCRIPTION}}</dd>
+    <dt>Topics (up to 5)</dt>
+    <dd data-field="topics">
+      <ul>
+        <li>{{TOPIC}}</li>
+      </ul>
+    </dd>
+    <dt>Cover image (free stock photos)</dt>
+    <dd data-field="cover">
+      <ul data-field="cover-phrases">
+        <li><span data-field="phrase">{{PHRASE}}</span>: <a data-site="unsplash" href="https://unsplash.com/s/photos/{{PHRASE_URL}}">Unsplash</a> · <a data-site="pexels" href="https://www.pexels.com/search/{{PHRASE_URL}}/">Pexels</a> · <a data-site="pixabay" href="https://pixabay.com/images/search/{{PHRASE_URL}}/">Pixabay</a></li>
+      </ul>
+      <p data-field="cover-alt">Alt text: {{COVER_ALT}}</p>
+      <p data-field="cover-credit">Credit the photographer in the image caption (type it in after pasting), e.g. "Photo by NAME on Unsplash".</p>
+    </dd>
+    <dt>Draft notes</dt>
+    <dd data-field="notes">{{WORD_COUNT}} words · {{TODO_COUNT}} [TODO] markers to resolve before publishing{{CAPTIONS}}</dd>
+  </dl>
+</section>
+
+<hr class="divider">
+
+<article id="post">
+<h1>{{TITLE}}</h1>
+{{BODY}}
+</article>
+
+</body>
+</html>

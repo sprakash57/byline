@@ -1,0 +1,16 @@
+{
+  "name": "byline",
+  "version": "0.1.0",
+  "description": "Write blog posts in your own voice: learn your style from past posts, interview you for the substance, and produce a paste-ready HTML draft.",
+  "author": {
+    "name": "Sunny Prakash"
+  },
+  "license": "MIT",
+  "keywords": [
+    "writing",
+    "blogging",
+    "voice",
+    "articles"
+  ],
+  "skills": "./skills"
+}

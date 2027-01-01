@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "byline",
+  "description": "Write blog posts in your own voice.",
+  "owner": {
+    "name": "Sunny Prakash"
+  },
+  "plugins": [
+    {
+      "name": "byline",
+      "version": "0.1.0",
+      "source": "./",
+      "description": "Learn your writing voice from past posts, interview you for the substance, and produce a paste-ready HTML draft.",
+      "license": "MIT",
+      "keywords": [
+        "writing",
+        "blogging",
+        "voice",
+        "articles"
+      ]
+    }
+  ]
+}

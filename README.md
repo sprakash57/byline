@@ -83,7 +83,7 @@ The article uses only simple formatting that rich-text editors handle well: head
 
 ## Roadmap
 
-- [x] Write blog posts in your own voice: voice profile, interview, and paste-ready HTML drafts
+- [x] ~~Write blog posts in your own voice: voice profile, interview, and paste-ready HTML drafts~~
 - [ ] Write from source material: course notes, slides and notebooks, kept separate from your own experience
 
 ## License
